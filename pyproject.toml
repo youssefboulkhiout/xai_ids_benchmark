@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ids_xai"
+version = "1.0.0"
+description = "Leakage-free IoT intrusion-detection benchmark (ML, DL, meta-learning) with SHAP/LIME explanation-quality evaluation"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy", "pandas", "scipy", "matplotlib", "seaborn", "tqdm",
+    "scikit-learn", "imbalanced-learn", "torch",
+    "xgboost", "lightgbm", "catboost==1.2.*",
+    "shap==0.54.*", "lime",
+]
+
+[project.optional-dependencies]
+hpo = ["optuna"]
+
+[project.scripts]
+ids-xai = "ids_xai.cli:main"
+
+[tool.setuptools]
+packages = ["ids_xai", "ids_xai.analysis"]

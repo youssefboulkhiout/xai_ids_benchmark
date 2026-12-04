@@ -1,0 +1,18 @@
+# Python >= 3.9
+# For exact reproduction, replace the ranges below with the versions printed
+# in the "Versions:" line at the top of your run log (results_R1/run_log_*.txt).
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+tqdm
+scikit-learn
+imbalanced-learn
+torch
+xgboost
+lightgbm
+catboost==1.2.*
+shap==0.54.*
+lime
+optuna            # only needed for --hpo

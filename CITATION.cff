@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Leakage-free IoT intrusion detection benchmark with XAI evaluation (code)"
+authors:
+  - family-names: "<Family name>"
+    given-names: "<Given name>"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/<user>/<repo>"
+preferred-citation:
+  type: article
+  title: "<Paper title>"
+  authors:
+    - family-names: "<Family name>"
+      given-names: "<Given name>"
+  journal: "<Journal>"
+  year: 2026
+  notes: "Manuscript JISAS-D-26-07854"
