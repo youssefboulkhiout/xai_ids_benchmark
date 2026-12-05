@@ -1,0 +1,71 @@
+seeds: [0, 1, 2, 3, 42]
+== Detection: Friedman / Nemenyi on macro-F1 (meta at K=20) ==
+FriedmanchisquareResult(statistic=np.float64(72.20392156862744), pvalue=np.float64(4.089811719422262e-09))
+model
+XGBoost         1.2
+CatBoost        2.4
+LightGBM        2.8
+DenseNet        5.4
+ResNet          5.8
+CNN             6.0
+LSTM            7.0
+RF              7.0
+Transformer     7.4
+BOIL           11.4
+MAML           12.2
+FOMAML         12.8
+Meta-SGD       12.8
+ANIL           13.4
+DT             13.8
+ProtoNet       14.6
+Reptile        17.0
+CD = 11.05
+fam              DL      ML    Meta
+dataset                            
+CIC-IDS2017  0.7227  0.8466  0.4434
+EdgeIIoT     0.8707  0.9553  0.6616
+NSL-KDD      0.9888  0.9941  0.9741
+RT-IoT2022   0.9177  0.9565  0.8572
+UNSW-NB15    0.9735  0.9835  0.9648
+family Friedman FriedmanchisquareResult(statistic=np.float64(10.0), pvalue=np.float64(0.006737946999085469))
+ML vs DL MannwhitneyuResult(statistic=np.float64(330.0), pvalue=np.float64(0.7415144763294637))
+DL vs Meta MannwhitneyuResult(statistic=np.float64(612.0), pvalue=np.float64(0.009081226697703575))
+== Shot budget ==
+CIC-IDS2017 Friedman p=0.180
+EdgeIIoT Friedman p=0.867
+NSL-KDD Friedman p=0.156
+RT-IoT2022 Friedman p=0.565
+UNSW-NB15 Friedman p=0.156
+median SD over K 0.0023
+== XAI audit ==
+degenerate SHAP records: []
+meta records with SHAP stability==0: 0 / 105
+max |comprehensiveness| 0.9669580416391739
+all    fidelity          n=155 SHAP better=100.0%  sign p=4.4e-47  Wilcoxon p=3.5e-27  med 6.41e-17 vs 0.0998
+ML     fidelity          n= 25 SHAP better=100.0%  sign p=6e-08  Wilcoxon p=6e-08  med 4.49e-10 vs 0.257
+DL     fidelity          n= 25 SHAP better=100.0%  sign p=6e-08  Wilcoxon p=6e-08  med 1.18e-16 vs 0.217
+Meta   fidelity          n=105 SHAP better=100.0%  sign p=4.9e-32  Wilcoxon p=5.8e-19  med 4.82e-17 vs 0.0819
+all    sparsity          n=155 SHAP better=100.0%  sign p=4.4e-47  Wilcoxon p=3.5e-27  med 0.269 vs 0.0247
+ML     sparsity          n= 25 SHAP better=100.0%  sign p=6e-08  Wilcoxon p=6e-08  med 0.428 vs 0.0687
+DL     sparsity          n= 25 SHAP better=100.0%  sign p=6e-08  Wilcoxon p=6e-08  med 0.259 vs 0.0289
+Meta   sparsity          n=105 SHAP better=100.0%  sign p=4.9e-32  Wilcoxon p=5.8e-19  med 0.265 vs 0.022
+ML+DL  infidelity        n= 50 SHAP better= 12.0%  sign p=3.2e-08  Wilcoxon p=4.2e-08  med 0.00342 vs 0.00341
+ML     infidelity        n= 25 SHAP better= 20.0%  sign p=0.0041  Wilcoxon p=0.0012  med 0.0901 vs 0.0894
+DL     infidelity        n= 25 SHAP better=  4.0%  sign p=1.5e-06  Wilcoxon p=1.2e-07  med 0.000115 vs 0.000109
+ML+DL  stability         n= 50 SHAP better=  4.0%  sign p=2.3e-12  Wilcoxon p=1.2e-14  med 0.275 vs 0.018
+ML     stability         n= 25 SHAP better=  8.0%  sign p=1.9e-05  Wilcoxon p=4.2e-07  med 0.283 vs 0.0351
+DL     stability         n= 25 SHAP better=  0.0%  sign p=6e-08  Wilcoxon p=6e-08  med 0.274 vs 0.00797
+ML+DL  sufficiency       n= 50 SHAP better= 84.0%  sign p=1.2e-06  Wilcoxon p=9.4e-06  med 0.132 vs 0.223
+ML     sufficiency       n= 25 SHAP better= 72.0%  sign p=0.043  Wilcoxon p=0.075  med 0.14 vs 0.209
+DL     sufficiency       n= 25 SHAP better= 96.0%  sign p=1.5e-06  Wilcoxon p=8.2e-06  med 0.113 vs 0.272
+ML+DL  comprehensiveness n= 50 SHAP better= 86.0%  sign p=2.1e-07  Wilcoxon p=2.6e-07  med 0.429 vs 0.275
+ML     comprehensiveness n= 25 SHAP better= 76.0%  sign p=0.015  Wilcoxon p=0.0056  med 0.416 vs 0.348
+DL     comprehensiveness n= 25 SHAP better= 96.0%  sign p=1.5e-06  Wilcoxon p=1.2e-07  med 0.442 vs 0.232
+FA 0.521  rho 0.347  rho>0 p=3.5e-27
+             feature_agreement  rank_correlation
+dataset                                         
+CIC-IDS2017               0.51              0.33
+EdgeIIoT                  0.52              0.35
+NSL-KDD                   0.55              0.38
+RT-IoT2022                0.49              0.33
+UNSW-NB15                 0.54              0.35
